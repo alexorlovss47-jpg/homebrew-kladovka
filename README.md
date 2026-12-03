@@ -8,11 +8,14 @@ Homebrew tap for [Kladovka](https://github.com/alexorlovss47-jpg/kladovka) — a
 brew install --cask alexorlovss47-jpg/kladovka/kladovka
 ```
 
-Or add the tap first, then install by name:
+One command: it taps this repository, downloads the DMG, and puts Kladovka in
+`/Applications`. The app opens on first launch with no Gatekeeper prompt —
+Homebrew marks the app as user-approved during install.
+
+If Homebrew asks you to trust the tap, accept it or run:
 
 ```bash
-brew tap alexorlovss47-jpg/kladovka
-brew install --cask kladovka
+brew trust alexorlovss47-jpg/kladovka
 ```
 
 ## Upgrade
@@ -35,12 +38,12 @@ brew uninstall --zap --cask kladovka
 
 ## Note on code signing
 
-Kladovka is ad-hoc signed and **not notarized** by Apple. Installing through
-Homebrew avoids the Gatekeeper prompt: Homebrew removes the quarantine attribute
-as part of a normal cask install, so the app opens on first launch.
+Kladovka is ad-hoc signed and **not notarized** by Apple (notarization requires a
+paid Apple Developer account). Installing through Homebrew avoids the Gatekeeper
+prompt, because Homebrew clears the quarantine flag as part of a cask install.
 
-If you install the DMG by hand instead of with Homebrew, macOS will refuse to
-open it. In that case right-click → **Open** → **Open**, or run:
+If you install the DMG by hand instead, macOS will refuse to open it. In that
+case right-click → **Open** → **Open**, or run:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Kladovka.app
@@ -57,9 +60,13 @@ When a new release is published, update `version` and `sha256` in
 `Casks/kladovka.rb`:
 
 ```bash
-curl -sL -o klad.dmg https://github.com/alexorlovss47-jpg/kladovka/releases/download/v<VERSION>/Kladovka_<VERSION>_universal.dmg
+VERSION=<new version>
+curl -sL -o klad.dmg \
+  "https://github.com/alexorlovss47-jpg/kladovka/releases/download/v${VERSION}/Kladovka_${VERSION}_universal.dmg"
 shasum -a 256 klad.dmg
 ```
+
+Then commit and push. Homebrew picks it up on the user's next `brew update`.
 
 ## License
 
