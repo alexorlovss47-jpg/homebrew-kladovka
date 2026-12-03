@@ -1,0 +1,66 @@
+# homebrew-kladovka
+
+Homebrew tap for [Kladovka](https://github.com/alexorlovss47-jpg/kladovka) — a native macOS file manager with real byte-level copy progress.
+
+## Install
+
+```bash
+brew install --cask alexorlovss47-jpg/kladovka/kladovka
+```
+
+Or add the tap first, then install by name:
+
+```bash
+brew tap alexorlovss47-jpg/kladovka
+brew install --cask kladovka
+```
+
+## Upgrade
+
+```bash
+brew upgrade --cask kladovka
+```
+
+## Uninstall
+
+```bash
+brew uninstall --cask kladovka
+```
+
+To remove preferences and application data as well:
+
+```bash
+brew uninstall --zap --cask kladovka
+```
+
+## Note on code signing
+
+Kladovka is ad-hoc signed and **not notarized** by Apple. Installing through
+Homebrew avoids the Gatekeeper prompt: Homebrew removes the quarantine attribute
+as part of a normal cask install, so the app opens on first launch.
+
+If you install the DMG by hand instead of with Homebrew, macOS will refuse to
+open it. In that case right-click → **Open** → **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Kladovka.app
+```
+
+## Requirements
+
+- macOS 11 Big Sur or later
+- Universal build: runs natively on Apple Silicon and Intel
+
+## Updating this tap
+
+When a new release is published, update `version` and `sha256` in
+`Casks/kladovka.rb`:
+
+```bash
+curl -sL -o klad.dmg https://github.com/alexorlovss47-jpg/kladovka/releases/download/v<VERSION>/Kladovka_<VERSION>_universal.dmg
+shasum -a 256 klad.dmg
+```
+
+## License
+
+The cask definition is MIT, same as the application.
