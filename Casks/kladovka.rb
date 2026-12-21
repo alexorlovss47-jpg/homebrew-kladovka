@@ -1,6 +1,6 @@
 cask "kladovka" do
-  version "0.2.0"
-  sha256 "fbcf40203c2967c7d2f22a76640986c4d64837f995d914c6380d304fc666fff5"
+  version "0.3.0"
+  sha256 "225307f4a59fb4c3e566f18b87e22a283f60678eb017454d28693b1f9afdd4c4"
 
   url "https://github.com/alexorlovss47-jpg/kladovka/releases/download/v#{version}/Kladovka_#{version}_universal.dmg"
   name "Kladovka"
